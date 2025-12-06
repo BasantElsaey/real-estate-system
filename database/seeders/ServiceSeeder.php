@@ -19,31 +19,41 @@ class ServiceSeeder extends Seeder
                     'icon' => 'fa-home',
                     'title' => 'Buy a Home',
                     'description' => 'Find your perfect property...',
-                    'image' => 'services/buy.jpg'
+                    'image' => 'services/service1.png'
                 ],
                 [
                     'icon' => 'fa-key',
                     'title' => 'Rent a Home',
                     'description' => 'Discover apartments...',
-                    'image' => 'services/rent.jpg'
+                    'image' => 'services/service2.png'
                 ],
                 [
                     'icon' => 'fa-calculator',
                     'title' => 'Property Valuation',
                     'description' => 'Get accurate valuation...',
-                    'image' => 'services/valuation.jpg'
+                    'image' => 'services/service3.png'
                 ],
 
                 [
                     'icon' => 'fa-handshake',
                     'title' => 'Sell Your Property',
                     'description' => 'List your property...',
-                    'image' => 'services/sell.jpg'
+                    'image' => 'services/service4.png'
+                ],
+                [
+                    'icon'=> 'fa-chart-line',
+                    'title' => 'Mortgage Advice',
+                    'description' => 'Expert mortgage advice...',
+                    'image' => 'services/service5.png'
+                ],
+                [
+                    'icon' => 'fa-tools',
+                    'title' => 'Property Management',
+                    'description' => 'Comprehensive management...',
+                    'image' => 'services/service6.png'
                 ],
             ];
 
-            foreach ($services as $service) {
-                \App\Models\Service::insert($service);
-            }
+            \App\Models\Service::insert($services);
         }
     };

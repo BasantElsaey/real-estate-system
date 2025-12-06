@@ -12,49 +12,50 @@ class EstateSeeder extends Seeder
      */
     public function run(): void
     {
-        if(\App\Models\Estate::count() > 0) return; // Prevent duplicate seeding
+        \App\Models\Estate::truncate();
 
-            $estates = [
-                [
-                    'title' => 'Modern Family Home',
-                    'description' => 'A beautiful modern family home located in the suburbs.',
-                    'price' => 350000,
-                    'bedrooms' => 4,
-                    'bathrooms' => 3,
-                    'area' => 2500.50,
-                    'type' => 'sale',
-                    'featured' => true,
-                    'location' => '123 Main St, Springfield',
-                    'image' => 'estate1.jpg',
-                ],
-                [
-                    'title' => 'Downtown Apartment',
-                    'description' => 'A stylish apartment in the heart of the city.',
-                    'price' => 450000,
-                    'bedrooms' => 2,
-                    'bathrooms' => 2,
-                    'area' => 1200.75,
-                    'type' => 'sale',
-                    'featured' => false,
-                    'location' => '456 Elm St, Metropolis',
-                    'image' => 'estate2.jpg',
-                ],
-                [
-                    'title' => 'Cozy Cottage',
-                    'description' => 'A charming cottage perfect for a weekend getaway.',
-                    'price' => 250000,
-                    'bedrooms' => 3,
-                    'bathrooms' => 2,
-                    'area' => 1800.00,
-                    'type' => 'rent',
-                    'featured' => true,
-                    'location' => '789 Oak St, Greenville',
-                    'image' => 'estate3.jpg',
-                ],
-            ];
+        $estates = [
+            [
+                'title' => 'Luxury Villa with Pool',
+                'description' => 'Stunning modern villa with private pool and garden.',
+                'price' => 2500000,
+                'bedrooms' => 6,
+                'bathrooms' => 5,
+                'area' => 850,
+                'type' => 'sale',
+                'location' => 'Beverly Hills, Los Angeles',
+                'image' => 'estates/estate1.png',
+                'featured' => true,
+                'active' => true,
+            ],
+            [
+                'title' => 'Modern Downtown Penthouse',
+                'description' => 'Panoramic city views from this sleek penthouse.',
+                'price' => 1800000,
+                'bedrooms' => 3,
+                'bathrooms' => 3,
+                'area' => 420,
+                'type' => 'rent',
+                'location' => 'Downtown Dubai',
+                'image' => 'estates/estate2.png',
+                'featured' => true,
+                'active' => true,
+            ],
+            [
+                'title' => 'Beachfront Mansion',
+                'description' => 'Exclusive beachfront property with direct sea access.',
+                'price' => 8500000,
+                'bedrooms' => 8,
+                'bathrooms' => 10,
+                'area' => 1200,
+                'type' => 'sale',
+                'location' => 'Malibu, California',
+                'image' => 'estates/estate3.png',
+                'featured' => true,
+                'active' => true,
+            ],
+        ];
 
-            foreach ($estates as $estate) {
-                \App\Models\Estate::insert($estate);
-            }
-        }
-    };
+        \App\Models\Estate::insert($estates);
+    }
+}
